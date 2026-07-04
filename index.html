@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="WanderLux Travel Agency - Personalised holiday planning, guided tours, and custom travel packages." />
+    <meta name="keywords" content="travel agency, holiday packages, guided tours, flights, hotels, honeymoon specials, trip cost calculator" />
+    <title>WanderLux Travel Agency</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ===== CSS VARIABLES ===== */
+        :root {
+            --primary: #1a3a4a;
+            --primary-light: #2a5a6a;
+            --primary-dark: #0f2a36;
+            --accent: #d4a853;
+            --accent-light: #e8c87a;
+            --accent-dark: #b8923f;
+            --white: #ffffff;
+            --light-gray: #f7f9fa;
+            --gray: #e2e8f0;
+            --text-dark: #1a1a2e;
+            --text-muted: #5a6a7a;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.10);
+            --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.18);
+            --radius: 16px;
+            --transition: 0.3s ease;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+            --max-width: 1200px;
+        }
+
+        /* ===== RESET & BASE ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            background: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+            cursor: pointer;
+        }
+        ul {
+            list-style: none;
+        }
+        img {
+            max-width: 100%;
+            display: block;
+            height: auto;
+        }
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: var(--font-body);
+            text-align: center;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: var(--primary-dark);
+        }
+        .btn-primary:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+        .btn-secondary {
+            background: var(--primary);
+            color: var(--white);
+        }
+        .btn-secondary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--white);
+            transform: translateY(-2px);
+        }
+        .btn-accent {
+            background: var(--accent);
+            color: var(--primary-dark);
+        }
+        .btn-accent:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+        }
+
+        /* ===== SECTION HEADINGS ===== */
+        .section-heading {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .section-heading h2 {
+            font-family: var(--font-heading);
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        .section-heading p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .section-heading .accent-line {
+            display: inline-block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 4px;
+            margin-top: 8px;
+        }
+
+        /* ===== PAGE SECTIONS (hidden/shown by JS) ===== */
+        .page-section {
+            display: none;
+            padding-top: 72px;
+            min-height: 80vh;
+        }
+        .page-section.active {
+            display: block;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--white);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+            transition: var(--transition);
+            padding: 0 24px;
+        }
+        .navbar.scrolled {
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.12);
+        }
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+            padding: 0;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .logo i {
+            color: var(--accent);
+            font-size: 1.8rem;
+        }
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-links a {
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+            background: var(--light-gray);
+        }
+        .nav-links a.active {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 6px;
+            background: none;
+            border: none;
+        }
+        .hamburger span {
+            display: block;
+            width: 28px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 6px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -6px);
+        }
+
+        /* ===== HOMEPAGE SPECIFIC STYLES ===== */
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 60%, var(--primary-light) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320" opacity="0.08"><path fill="%23ffffff" d="M0,96L60,117.3C120,139,240,181,360,181.3C480,181,600,139,720,122.7C840,107,960,117,1080,138.7C1200,160,1320,192,1380,208L1440,224L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"/></svg>') no-repeat bottom / cover;
+            pointer-events: none;
+        }
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            padding-top: 40px;
+            padding-bottom: 60px;
+        }
+        .hero-content h1 {
+            font-family: var(--font-heading);
+            font-size: 3.4rem;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.15;
+            margin-bottom: 18px;
+        }
+        .hero-content h1 span {
+            color: var(--accent);
+        }
+        .hero-content p {
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 480px;
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        /* Hero Carousel */
+        .hero-carousel {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-hover);
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(4px);
+            aspect-ratio: 4/3;
+            min-height: 300px;
+        }
+        .carousel-slides {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s ease;
+        }
+        .carousel-slide {
+            flex: 0 0 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            text-align: center;
+            color: var(--white);
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .carousel-slide::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            z-index: 0;
+        }
+        .carousel-slide>* {
+            position: relative;
+            z-index: 1;
+        }
+        .carousel-slide h3 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .carousel-slide p {
+            font-size: 1rem;
+            opacity: 0.9;
+            max-width: 280px;
+        }
+        .carousel-slide .tag {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--primary-dark);
+            padding: 4px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            margin-top: 10px;
+        }
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+        }
+
+        .carousel-controls {
+            position: absolute;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            z-index: 2;
+        }
+        .carousel-dots {
+            display: flex;
+            gap: 10px;
+        }
+        .carousel-dots button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            background: transparent;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 0;
+        }
+        .carousel-dots button.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: scale(1.2);
+        }
+        .carousel-pause-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: var(--white);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .carousel-pause-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        /* Trust Stats */
+        .trust-stats {
+            padding: 60px 0;
+            background: var(--white);
+            border-bottom: 1px solid var(--gray);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+        .stat-item .number {
+            font-family: var(--font-heading);
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .stat-item .label {
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        /* Why Choose Us */
+        .why-us {
+            padding: 80px 0;
+            background: var(--light-gray);
+        }
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .why-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 36px 28px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-bottom: 4px solid transparent;
+        }
+        .why-card:hover {
+            border-bottom-color: var(--accent);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+        }
+        .why-card .icon {
+            font-size: 2.8rem;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+        .why-card h4 {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+        .why-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+            background: var(--white);
+        }
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .testimonial-card {
+            background: var(--light-gray);
+            border-radius: var(--radius);
+            padding: 30px 28px;
+            transition: var(--transition);
+        }
+        .testimonial-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+        .testimonial-card .stars {
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        .testimonial-card blockquote {
+            font-size: 1rem;
+            color: var(--text-dark);
+            font-style: italic;
+            margin-bottom: 14px;
+        }
+        .testimonial-card .author {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        .testimonial-card .author span {
+            font-weight: 400;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            padding: 70px 0;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            text-align: center;
+            color: var(--white);
+        }
+        .cta-banner h2 {
+            font-family: var(--font-heading);
+            font-size: 2.6rem;
+            margin-bottom: 12px;
+        }
+        .cta-banner p {
+            font-size: 1.15rem;
+            opacity: 0.85;
+            max-width: 600px;
+            margin: 0 auto 28px;
+        }
+
+        /* ===== OTHER PAGES (Services, Calculator, etc.) ===== */
+
+        .packages-preview {
+            padding: 80px 0 100px;
+            background: var(--light-gray);
+        }
+        .package-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+        .package-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .package-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+        }
+        .package-card .image {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+        .package-card .image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .package-card .image .badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--accent);
+            color: var(--primary-dark);
+            padding: 4px 16px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            z-index: 1;
+        }
+        .package-card .body {
+            padding: 22px 24px 26px;
+        }
+        .package-card .body h4 {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            margin-bottom: 4px;
+        }
+        .package-card .body .location {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        .package-card .body .location i {
+            margin-right: 4px;
+            color: var(--accent);
+        }
+        .package-card .body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 14px;
+        }
+        .package-card .body .price {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+        .package-card .body .price span {
+            font-weight: 400;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .services-section {
+            padding: 80px 0 100px;
+            background: var(--white);
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background: var(--light-gray);
+            border-radius: var(--radius);
+            padding: 36px 28px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+        .service-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow);
+        }
+        .service-card .icon {
+            font-size: 2.8rem;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+        .service-card h4 {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+        }
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .calculator-section {
+            padding: 80px 0 100px;
+            background: var(--light-gray);
+        }
+        .calculator-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            background: var(--white);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 48px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .calc-form label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+            color: var(--primary);
+        }
+        .calc-form input,
+        .calc-form select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--gray);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: var(--font-body);
+            transition: var(--transition);
+            background: var(--white);
+            margin-bottom: 18px;
+            color: var(--text-dark);
+        }
+        .calc-form input:focus,
+        .calc-form select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(212, 168, 83, 0.15);
+        }
+        .calc-form .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .calc-result {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            border-radius: var(--radius);
+            padding: 40px;
+            color: var(--white);
+            text-align: center;
+        }
+        .calc-result .amount {
+            font-family: var(--font-heading);
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 12px 0 6px;
+        }
+        .calc-result .note {
+            font-size: 1rem;
+            opacity: 0.85;
+            line-height: 1.6;
+            margin-top: 8px;
+        }
+        .calc-result .sub-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+        }
+
+        .appointment-section {
+            padding: 80px 0 100px;
+            background: var(--white);
+        }
+        .appointment-form-wrapper {
+            max-width: 720px;
+            margin: 0 auto;
+            background: var(--light-gray);
+            border-radius: var(--radius);
+            padding: 48px;
+            box-shadow: var(--shadow);
+        }
+        .appointment-form-wrapper form label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+            color: var(--primary);
+        }
+        .appointment-form-wrapper form input,
+        .appointment-form-wrapper form textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--gray);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: var(--font-body);
+            transition: var(--transition);
+            background: var(--white);
+            margin-bottom: 18px;
+            color: var(--text-dark);
+        }
+        .appointment-form-wrapper form input:focus,
+        .appointment-form-wrapper form textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(212, 168, 83, 0.15);
+        }
+        .appointment-form-wrapper form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        .appointment-form-wrapper .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .form-error {
+            color: #e53e3e;
+            font-size: 0.85rem;
+            margin-top: -12px;
+            margin-bottom: 14px;
+            display: none;
+        }
+        .form-error.visible {
+            display: block;
+        }
+        .form-success {
+            display: none;
+            background: #c6f6d5;
+            color: #22543d;
+            padding: 16px 24px;
+            border-radius: 10px;
+            font-weight: 500;
+            margin-top: 12px;
+            text-align: center;
+        }
+        .form-success.visible {
+            display: block;
+        }
+
+        .about-section {
+            padding: 80px 0 100px;
+            background: var(--light-gray);
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .about-grid .image-placeholder {
+            border-radius: var(--radius);
+            min-height: 320px;
+            overflow: hidden;
+            position: relative;
+        }
+        .about-grid .image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .about-grid .text h2 {
+            font-family: var(--font-heading);
+            font-size: 2.4rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+        .about-grid .text p {
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-size: 1.05rem;
+        }
+        .about-grid .text .values {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .about-grid .text .values li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+        .about-grid .text .values li i {
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+        .consultants {
+            margin-top: 60px;
+        }
+        .consultants h3 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .consultant-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+        .consultant-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 28px 20px 24px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .consultant-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+        .consultant-card .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 14px;
+            overflow: hidden;
+            border: 4px solid var(--accent);
+        }
+        .consultant-card .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .consultant-card h4 {
+            font-family: var(--font-heading);
+            font-size: 1.15rem;
+        }
+        .consultant-card .role {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        .consultant-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 6px;
+        }
+
+        /* ===== CONTACT (UPDATED FOR SYDNEY, AUSTRALIA) ===== */
+        .contact-section {
+            padding: 80px 0 100px;
+            background: var(--white);
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        .contact-info h2 {
+            font-family: var(--font-heading);
+            font-size: 2.4rem;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+        .contact-info p {
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            font-size: 1.05rem;
+        }
+        .contact-info .detail {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+        .contact-info .detail .icon {
+            width: 48px;
+            height: 48px;
+            background: var(--light-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .contact-info .detail .text {
+            font-size: 1rem;
+        }
+        .contact-info .detail .text strong {
+            display: block;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        .contact-map {
+            margin-top: 20px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--gray);
+            height: 200px;
+        }
+        .contact-map iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .contact-form-wrapper {
+            background: var(--light-gray);
+            border-radius: var(--radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+        .contact-form-wrapper form label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+            color: var(--primary);
+        }
+        .contact-form-wrapper form input,
+        .contact-form-wrapper form textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--gray);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: var(--font-body);
+            transition: var(--transition);
+            background: var(--white);
+            margin-bottom: 18px;
+            color: var(--text-dark);
+        }
+        .contact-form-wrapper form input:focus,
+        .contact-form-wrapper form textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(212, 168, 83, 0.15);
+        }
+        .contact-form-wrapper form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-dark);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 48px 0 24px;
+        }
+        .footer .container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .footer .brand h3 {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            color: var(--white);
+            margin-bottom: 6px;
+        }
+        .footer .brand h3 i {
+            color: var(--accent);
+        }
+        .footer .brand p {
+            max-width: 300px;
+            font-size: 0.95rem;
+        }
+        .footer .links {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .footer .links h4 {
+            color: var(--white);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .footer .links ul li {
+            margin-bottom: 6px;
+        }
+        .footer .links ul li a {
+            transition: var(--transition);
+            font-size: 0.92rem;
+            cursor: pointer;
+        }
+        .footer .links ul li a:hover {
+            color: var(--accent);
+        }
+        .footer .bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            margin-top: 32px;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.85rem;
+            width: 100%;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding-top: 30px;
+            }
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .hero-carousel {
+                max-width: 600px;
+                margin: 0 auto;
+                aspect-ratio: 4/3;
+            }
+            .calculator-wrapper {
+                grid-template-columns: 1fr;
+                padding: 32px;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            .about-grid .image-placeholder {
+                min-height: 220px;
+                order: -1;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 72px;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 24px 20px 32px;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+                gap: 6px;
+                transform: translateY(-120%);
+                transition: var(--transition);
+                opacity: 0;
+                pointer-events: none;
+            }
+            .nav-links.open {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+            .nav-links a {
+                padding: 12px 16px;
+                width: 100%;
+                border-radius: 10px;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .hero-content h1 {
+                font-size: 2.4rem;
+            }
+            .section-heading h2 {
+                font-size: 2rem;
+            }
+            .calculator-wrapper {
+                padding: 24px;
+            }
+            .calc-form .form-row {
+                grid-template-columns: 1fr;
+            }
+            .appointment-form-wrapper .form-row {
+                grid-template-columns: 1fr;
+            }
+            .appointment-form-wrapper {
+                padding: 24px;
+            }
+            .contact-form-wrapper {
+                padding: 24px;
+            }
+            .about-grid .text .values {
+                grid-template-columns: 1fr;
+            }
+            .footer .container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .footer .links {
+                justify-content: center;
+            }
+            .hero-carousel {
+                min-height: 220px;
+            }
+            .carousel-slide h3 {
+                font-size: 1.4rem;
+            }
+            .calc-result .amount {
+                font-size: 2.4rem;
+            }
+            .consultant-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+            .stat-item .number {
+                font-size: 2rem;
+            }
+            .cta-banner h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 1.9rem;
+            }
+            .hero-buttons .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .package-cards {
+                grid-template-columns: 1fr;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 0 16px;
+            }
+            .calc-result {
+                padding: 24px;
+            }
+            .consultant-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+        <div class="container">
+            <a href="#" class="logo" aria-label="WanderLux Travel Agency home">
+                <i class="fas fa-compass"></i>
+                Wander<span>Lux</span>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="navLinks" role="menubar">
+                <li role="none"><a role="menuitem" data-page="home" class="active">Home</a></li>
+                <li role="none"><a role="menuitem" data-page="services">Services</a></li>
+                <li role="none"><a role="menuitem" data-page="calculator">Trip Cost</a></li>
+                <li role="none"><a role="menuitem" data-page="appointment">Appointment</a></li>
+                <li role="none"><a role="menuitem" data-page="about">About</a></li>
+                <li role="none"><a role="menuitem" data-page="contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main>
+
+        <!-- ============================================================ -->
+        <!-- ===== PAGE: HOME (BEST DESIGN) ===== -->
+        <!-- ============================================================ -->
+        <section class="page-section active" id="page-home">
+
+            <!-- 1. HERO -->
+            <div class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1>Explore the World with <span>WanderLux</span></h1>
+                        <p>
+                            Personalised holiday planning, guided tours, and custom travel packages
+                            for domestic and international destinations. Your journey begins here.
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="#" class="btn btn-primary" data-nav="calculator"><i class="fas fa-calculator"></i> Plan Your Trip</a>
+                            <a href="#" class="btn btn-outline" data-nav="services">Explore Services</a>
+                        </div>
+                    </div>
+                    <!-- Carousel -->
+                    <div class="hero-carousel" aria-label="Featured destinations carousel">
+                        <div class="carousel-slides" id="carouselSlides">
+                            <div class="carousel-slide">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Crect fill='%232a5a6a' width='600' height='400'/%3E%3Ctext x='300' y='200' text-anchor='middle' fill='%23d4a853' font-size='48' font-family='serif'%3E🏝️ Bali%3C/text%3E%3C/svg%3E" alt="Scenic view of Bali, Indonesia" />
+                                <h3>🏝️ Bali, Indonesia</h3>
+                                <p>Exotic beaches, rice terraces, and vibrant culture.</p>
+                                <span class="tag">Popular</span>
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Crect fill='%231a3a4a' width='600' height='400'/%3E%3Ctext x='300' y='200' text-anchor='middle' fill='%23d4a853' font-size='48' font-family='serif'%3E🗼 Paris%3C/text%3E%3C/svg%3E" alt="Eiffel Tower in Paris" />
+                                <h3>🗼 Paris, France</h3>
+                                <p>Romantic streets, iconic landmarks, and fine cuisine.</p>
+                                <span class="tag">Honeymoon</span>
+                            </div>
+                            <div class="carousel-slide">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Crect fill='%232a5a6a' width='600' height='400'/%3E%3Ctext x='300' y='200' text-anchor='middle' fill='%23d4a853' font-size='48' font-family='serif'%3E🏔️ Swiss Alps%3C/text%3E%3C/svg%3E" alt="Swiss Alps mountains" />
+                                <h3>🏔️ Swiss Alps</h3>
+                                <p>Breathtaking peaks, pristine lakes, and adventure.</p>
+                                <span class="tag">Adventure</span>
+                            </div>
+                        </div>
+                        <div class="carousel-controls">
+                            <div class="carousel-dots" id="carouselDots">
+                                <button aria-label="Slide 1" class="active" data-index="0"></button>
+                                <button aria-label="Slide 2" data-index="1"></button>
+                                <button aria-label="Slide 3" data-index="2"></button>
+                            </div>
+                            <button class="carousel-pause-btn" id="carouselPauseBtn" aria-label="Pause or play carousel">
+                                <i class="fas fa-pause" id="pauseIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. TRUST STATS -->
+            <section class="trust-stats" aria-label="Company trust statistics">
+                <div class="container">
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="number">12+</div>
+                            <div class="label">Years of Excellence</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="number">5,000+</div>
+                            <div class="label">Happy Travelers</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="number">120+</div>
+                            <div class="label">Destinations</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="number">98%</div>
+                            <div class="label">Satisfaction Rate</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. WHY CHOOSE US -->
+            <section class="why-us" aria-labelledby="why-title">
+                <div class="container">
+                    <div class="section-heading">
+                        <h2 id="why-title">Why WanderLux?</h2>
+                        <p>We go beyond expectations to craft your perfect journey</p>
+                        <span class="accent-line"></span>
+                    </div>
+                    <div class="why-grid">
+                        <div class="why-card">
+                            <div class="icon"><i class="fas fa-map-signs"></i></div>
+                            <h4>Expert Planning</h4>
+                            <p>Our travel consultants design itineraries tailored to your every need.</p>
+                        </div>
+                        <div class="why-card">
+                            <div class="icon"><i class="fas fa-headset"></i></div>
+                            <h4>24/7 Support</h4>
+                            <p>We're here for you around the clock, wherever you are in the world.</p>
+                        </div>
+                        <div class="why-card">
+                            <div class="icon"><i class="fas fa-tag"></i></div>
+                            <h4>Best Price Guarantee</h4>
+                            <p>We match any competitor's price and add extra value to your package.</p>
+                        </div>
+                        <div class="why-card">
+                            <div class="icon"><i class="fas fa-leaf"></i></div>
+                            <h4>Sustainable Travel</h4>
+                            <p>Eco‑friendly options to help you explore responsibly.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. POPULAR PACKAGES -->
+            <section class="packages-preview" aria-labelledby="packages-title">
+                <div class="container">
+                    <div class="section-heading">
+                        <h2 id="packages-title">Popular Packages</h2>
+                        <p>Curated experiences for every kind of traveller</p>
+                        <span class="accent-line"></span>
+                    </div>
+                    <div class="package-cards">
+                        <div class="package-card">
+                            <div class="image">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect fill='%232a5a6a' width='400' height='200'/%3E%3Ctext x='200' y='120' text-anchor='middle' fill='%23d4a853' font-size='28' font-family='serif'%3E🏝️ Bali%3C/text%3E%3C/svg%3E" alt="Bali Escape package" />
+                                <span class="badge">Best Seller</span>
+                            </div>
+                            <div class="body">
+                                <h4>Bali Escape</h4>
+                                <div class="location"><i class="fas fa-map-pin"></i> Bali, Indonesia</div>
+                                <p>5 days of beach relaxation, temple tours, and local culture.</p>
+                                <div class="price">$1,290 <span>per person</span></div>
+                            </div>
+                        </div>
+                        <div class="package-card">
+                            <div class="image">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect fill='%236b4f3c' width='400' height='200'/%3E%3Ctext x='200' y='120' text-anchor='middle' fill='%23d4a853' font-size='28' font-family='serif'%3E🗼 Paris%3C/text%3E%3C/svg%3E" alt="Parisian Romance package" />
+                                <span class="badge">Romantic</span>
+                            </div>
+                            <div class="body">
+                                <h4>Parisian Romance</h4>
+                                <div class="location"><i class="fas fa-map-pin"></i> Paris, France</div>
+                                <p>4 days of iconic sights, Seine cruises, and gourmet dining.</p>
+                                <div class="price">$2,450 <span>per person</span></div>
+                            </div>
+                        </div>
+                        <div class="package-card">
+                            <div class="image">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect fill='%233d6b5a' width='400' height='200'/%3E%3Ctext x='200' y='120' text-anchor='middle' fill='%23d4a853' font-size='28' font-family='serif'%3E🏔️ Alps%3C/text%3E%3C/svg%3E" alt="Alpine Explorer package" />
+                                <span class="badge">Adventure</span>
+                            </div>
+                            <div class="body">
+                                <h4>Alpine Explorer</h4>
+                                <div class="location"><i class="fas fa-map-pin"></i> Swiss Alps</div>
+                                <p>6 days of hiking, cable cars, and alpine village stays.</p>
+                                <div class="price">$3,100 <span>per person</span></div>
+                            </div>
+                        </div>
+                        <div class="package-card">
+                            <div class="image">
+                                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200'%3E%3Crect fill='%238b6b4d' width='400' height='200'/%3E%3Ctext x='200' y='120' text-anchor='middle' fill='%23d4a853' font-size='28' font-family='serif'%3E🏝️ Maldives%3C/text%3E%3C/svg%3E" alt="Maldives Retreat package" />
+                                <span class="badge">Luxury</span>
+                            </div>
+                            <div class="body">
+                                <h4>Maldives Retreat</h4>
+                                <div class="location"><i class="fas fa-map-pin"></i> Maldives</div>
+                                <p>5 days of overwater villas, snorkelling, and sunset cruises.</p>
+                                <div class="price">$4,890 <span>per person</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. TESTIMONIALS -->
+            <section class="testimonials" aria-labelledby="testimonial-title">
+                <div class="container">
+                    <div class="section-heading">
+                        <h2 id="testimonial-title">What Our Travelers Say</h2>
+                        <p>Real stories from real adventurers</p>
+                        <span class="accent-line"></span>
+                    </div>
+                    <div class="testimonial-grid">
+                        <div class="testimonial-card">
+                            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <blockquote>"WanderLux turned our honeymoon into a fairy tale. Every detail was perfect, from the private dinner on the beach to the spa treatments."</blockquote>
+                            <div class="author">Emily & Daniel <span>– Honeymoon in Maldives</span></div>
+                        </div>
+                        <div class="testimonial-card">
+                            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <blockquote>"The Alpine Explorer tour was breathtaking. Our guide knew all the hidden trails and local stories. Highly recommend this team!"</blockquote>
+                            <div class="author">Mark S. <span>– Adventure in Swiss Alps</span></div>
+                        </div>
+                        <div class="testimonial-card">
+                            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                            <blockquote>"I've never experienced such personalised service. They took care of everything – flights, hotels, and even restaurant reservations."</blockquote>
+                            <div class="author">Priya K. <span>– Solo Trip to Bali</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. CALL TO ACTION -->
+            <section class="cta-banner" aria-labelledby="cta-title">
+                <div class="container">
+                    <h2 id="cta-title">Ready to Start Your Journey?</h2>
+                    <p>Let us craft the perfect travel experience just for you. Reach out today and let the adventure begin.</p>
+                    <a href="#" class="btn btn-accent" data-nav="appointment"><i class="fas fa-calendar-check"></i> Book a Consultation</a>
+                </div>
+            </section>
+
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- ===== PAGE: SERVICES ===== -->
+        <!-- ============================================================ -->
+        <section class="page-section" id="page-services">
+            <section class="services-section" style="padding-top:120px;" aria-labelledby="services-title">
+                <div class="container">
+                    <div class="section-heading">
+                        <h2 id="services-title">Our Services</h2>
+                        <p>Comprehensive travel solutions tailored to your needs</p>
+                        <span class="accent-line"></span>
+                    </div>
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <div class="icon"><i class="fas fa-umbrella-beach"></i></div>
+                            <h4>Holiday Packages</h4>
+                            <p>All-inclusive getaways to the world's most beautiful destinations.</p>
+                        </div>
+                        <div class="service-card">
+                            <div class="icon"><i class="fas fa-route"></i></div>
+                            <h4>Guided Tours</h4>
+                            <p>Expert-led tours with deep cultural and historical insights.</p>
+                        </div>
+                        <div class="service-card">
+                            <div class="icon"><i class="fas fa-plane"></i></div>
+                            <h4>Flights &amp; Hotels</h4>
+                            <p>Seamless bookings with the best rates and flexible options.</p>
+                        </div>
+                        <div class="service-card">
+                            <div class="icon"><i class="fas fa-heart"></i></div>
+                            <h4>Honeymoon Specials</h4>
+                            <p>Romantic escapes designed for unforgettable memories.</p>
+                        </div>
+                        <div class="service-card">
+                            <div class="icon"><i class="fas fa-ship"></i></div>
+                            <h4>Cruise Vacations</h4>
+                            <p>Luxury cruises to exotic ports around the globe.</p>
+                        </div>
+                        <div class="service-card">
+                            <div class="icon"><i class="fas fa-hiking"></i></div>
+                            <h4>Adventure Travel</h4>
+                            <p>Treks, safaris, and outdoor expeditions for thrill-seekers.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- ===== PAGE: CALCULATOR ===== -->
+        <!-- ============================================================ -->
+        <section class="page-section" id="page-calculator">
+            <section class="calculator-section" style="padding-top:120px;" aria-labelledby="calc-title">
+                <div class="container">
+                    <div class="section-heading">
+                        <h2 id="calc-title">Trip Cost Calculator</h2>
+                        <p>Estimate your travel budget in seconds</p>
+                        <span class="accent-line"></span>
+                    </div>
+                    <div class="calculator-wrapper">
+                        <form class="calc-form" id="calcForm" novalidate>
+                            <label for="calcDestination">Destination</label>
+                            <select id="calcDestination" required>
+                                <option value="bali">Bali, Indonesia</option>
+                                <option value="paris">Paris, France</option>
+                                <option value="swiss">Swiss Alps</option>
+                                <option value="maldives">Maldives</option>
+                                <option value="tokyo">Tokyo, Japan</option>
+                                <option value="nyc">New York, USA</option>
+                            </select>
+                            <div class="form-row">
+                                <div>
+                                    <label for="calcTravellers">Travellers</label>
+                                    <input type="number" id="calcTravellers" min="1" max="20" value="2" required />
+                                </div>
+                                <div>
+                                    <label for="calcDays">Days</label>
+                                    <input type="number" id="calcDays" min="1" max="30" value="5" required />
+                                </div>
+                            </div>
+                            <label for="calcStyle">Travel Style</label>
+                            <select id="calcStyle" required>
+                                <option value="budget">Budget</option>
+                                <option value="standard" selected>Standard</option>
+                                <option value="luxury">Luxury</option>
+                            </select>
+                            <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;">
+                                <i class="fas fa-calculator"></i> Calculate Cost
+                            </button>
+                        </form>
+                        <div class="calc-result" id="calcResult">
+                            <div class="sub-label">Estimated Total Cost</div>
+                            <div class="amount" id="calcAmount">$ —</div>
+                            <div class="note" id="calcNote">Enter your trip details and click Calculate.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- ===== PAGE: APPOINTMENT ===== -->
+        <!-- ============================================================ -->
+        <section class="page-section" id="page-appointment">
+            <section class="appointment-section" style="padding-top:120px;" aria-labelledby="appointment-title">
+                <div class="container">
+                    <div class="section-heading">
+                        <h2 id="appointment-title">Request an Appointment</h2>
+                        <p>Speak with a travel consultant to plan your dream journey</p>
+                        <span class="accent-line"></span>
+                    </div>
+                    <div class="appointment-form-wrapper">
+                        <form id="appointmentForm" novalidate>
+                            <div class="form-row">
+                                <div>
+                                    <label for="appName">Full Name *</label>
+                                    <input type="text" id="appName" placeholder="John Doe" required />
+                                    <div class="form-error" id="appNameError">Please enter your full name.</div>
+                                </div>
+                                <div>
+                                    <label for="appEmail">Email *</label>
+                                    <input type="email" id="appEmail" placeholder="john@example.com" required />
+                                    <div class="form-error" id="appEmailError">Please enter a valid email address.</div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div>
+                                    <label for="appPhone">Phone</label>
+                                    <input type="tel" id="appPhone" placeholder="+1 234 567 890" />
+                                </div>
+                                <div>
+                                    <label for="appDate">Preferred Date *</label>
+                                    <input type="date" id="appDate" required />
+                                    <div class="form-error" id="appDateError">Please select a preferred date.</div>
+                                </div>
+                            </div>
+                            <label for="appMessage">Message</label>
+                            <textarea id="appMessage" placeholder="Tell us about your travel ideas..."></textarea>
+                            <button type="submit" class="btn btn-secondary" style="width:100%;">
+                                <i class="fas fa-paper-plane"></i> Request Appointment
+                            </button>
+                            <div class="form-success" id="appSuccess">
+                                <i class="fas fa-check-circle"></i> Thank you! Your appointment request has been sent.
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- ===== PAGE: ABOUT ===== -->
+        <!-- ============================================================ -->
+        <section class="page-section" id="page-about">
+            <section class="about-section" style="padding-top:120px;" aria-labelledby="about-title">
+                <div class="container">
+                    <div class="about-grid">
+                        <div class="image-placeholder">
+                            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Crect fill='%231a3a4a' width='600' height='400'/%3E%3Ctext x='300' y='200' text-anchor='middle' fill='%23d4a853' font-size='48' font-family='serif'%3E✈️%3C/text%3E%3C/svg%3E" alt="WanderLux travel agency" />
+                        </div>
+                        <div class="text">
+                            <h2 id="about-title">About WanderLux</h2>
+                            <p>WanderLux Travel Agency was founded with a simple mission: to turn travel dreams into unforgettable realities. We believe that every journey should be as unique as the traveller, which is why we craft personalised experiences with care and attention to detail.</p>
+                            <p>Our team of seasoned travel consultants brings decades of combined expertise, ensuring that every itinerary is seamless, enriching, and truly memorable.</p>
+                            <ul class="values">
+                                <li><i class="fas fa-star"></i> Excellence</li>
+                                <li><i class="fas fa-heart"></i> Passion</li>
+                                <li><i class="fas fa-globe"></i> Discovery</li>
+                                <li><i class="fas fa-handshake"></i> Integrity</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="consultants">
+                        <h3>Meet Our Travel Consultants</h3>
+                        <div class="consultant-grid">
+                            <div class="consultant-card">
+                                <div class="avatar">
+                                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23d4a853'/%3E%3Ctext x='50' y='65' text-anchor='middle' fill='%231a3a4a' font-size='40' font-family='serif'%3E👩%3C/text%3E%3C/svg%3E" alt="Sarah Mitchell" />
+                                </div>
+                                <h4>Sarah Mitchell</h4>
+                                <div class="role">Lead Consultant</div>
+                                <p>10+ years crafting luxury itineraries worldwide.</p>
+                            </div>
+                            <div class="consultant-card">
+                                <div class="avatar">
+                                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23d4a853'/%3E%3Ctext x='50' y='65' text-anchor='middle' fill='%231a3a4a' font-size='40' font-family='serif'%3E👨%3C/text%3E%3C/svg%3E" alt="James Park" />
+                                </div>
+                                <h4>James Park</h4>
+                                <div class="role">Adventure Specialist</div>
+                                <p>Expert in treks, safaris, and off‑beat destinations.</p>
+                            </div>
+                            <div class="consultant-card">
+                                <div class="avatar">
+                                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23d4a853'/%3E%3Ctext x='50' y='65' text-anchor='middle' fill='%231a3a4a' font-size='40' font-family='serif'%3E👩%3C/text%3E%3C/svg%3E" alt="Elena Rodriguez" />
+                                </div>
+                                <h4>Elena Rodriguez</h4>
+                                <div class="role">Romance &amp; Honeymoon Expert</div>
+                                <p>Designing dreamy escapes for couples for 8 years.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- ===== PAGE: CONTACT (SYDNEY, AUSTRALIA) ===== -->
+        <!-- ============================================================ -->
+        <section class="page-section" id="page-contact">
+            <section class="contact-section" style="padding-top:120px;" aria-labelledby="contact-title">
+                <div class="container">
+                    <div class="section-heading">
+                        <h2 id="contact-title">Get in Touch</h2>
+                        <p>We'd love to hear from you — reach out anytime</p>
+                        <span class="accent-line"></span>
+                    </div>
+                    <div class="contact-grid">
+                        <div class="contact-info">
+                            <h2>Contact Us</h2>
+                            <p>Our Sydney team is ready to assist you with all your travel needs.</p>
+                            <div class="detail">
+                                <div class="icon"><i class="fas fa-map-marker-alt"></i></div>
+                                <div class="text">
+                                    <strong>Address</strong>
+                                    123 George Street, Sydney NSW 2000, Australia
+                                </div>
+                            </div>
+                            <div class="detail">
+                                <div class="icon"><i class="fas fa-phone-alt"></i></div>
+                                <div class="text">
+                                    <strong>Phone</strong>
+                                    +61 2 8000 1234
+                                </div>
+                            </div>
+                            <div class="detail">
+                                <div class="icon"><i class="fas fa-envelope"></i></div>
+                                <div class="text">
+                                    <strong>Email</strong>
+                                    hello@wanderlux.travel
+                                </div>
+                            </div>
+                            <div class="detail">
+                                <div class="icon"><i class="fas fa-clock"></i></div>
+                                <div class="text">
+                                    <strong>Hours</strong>
+                                    Mon–Fri: 9:00 AM – 7:00 PM AEST
+                                </div>
+                            </div>
+                            <!-- Google Map embedded for Sydney, Australia -->
+                            <div class="contact-map">
+                                <iframe
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3310.289248826791!2d151.20693831520937!3d-33.868819680653!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6b12ae1c5ac0c2b7%3A0x5017d681632c640!2sSydney%20NSW%2C%20Australia!5e0!3m2!1sen!2sus!4v1617285182560!5m2!1sen!2sus"
+                                    allowfullscreen=""
+                                    loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade"
+                                    title="Google Maps showing WanderLux office in Sydney, Australia"
+                                ></iframe>
+                            </div>
+                        </div>
+                        <div class="contact-form-wrapper">
+                            <form id="contactForm" novalidate>
+                                <label for="contactName">Full Name *</label>
+                                <input type="text" id="contactName" placeholder="Jane Smith" required />
+                                <div class="form-error" id="contactNameError">Please enter your name.</div>
+                                <label for="contactEmail">Email *</label>
+                                <input type="email" id="contactEmail" placeholder="jane@example.com" required />
+                                <div class="form-error" id="contactEmailError">Please enter a valid email.</div>
+                                <label for="contactSubject">Subject</label>
+                                <input type="text" id="contactSubject" placeholder="Trip enquiry" />
+                                <label for="contactMsg">Message *</label>
+                                <textarea id="contactMsg" placeholder="Tell us about your travel plans..." required></textarea>
+                                <div class="form-error" id="contactMsgError">Please enter a message.</div>
+                                <button type="submit" class="btn btn-secondary" style="width:100%;">
+                                    <i class="fas fa-paper-plane"></i> Send Message
+                                </button>
+                                <div class="form-success" id="contactSuccess">
+                                    <i class="fas fa-check-circle"></i> Your message has been sent. We'll reply within 24 hours.
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="brand">
+                <h3><i class="fas fa-compass"></i> Wander<span style="color:var(--accent);">Lux</span></h3>
+                <p>Personalised travel experiences crafted with care.</p>
+            </div>
+            <div class="links">
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a data-nav="home">Home</a></li>
+                        <li><a data-nav="services">Services</a></li>
+                        <li><a data-nav="calculator">Trip Cost</a></li>
+                        <li><a data-nav="appointment">Appointment</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a data-nav="about">About Us</a></li>
+                        <li><a data-nav="contact">Contact</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Follow Us</h4>
+                    <ul style="display:flex;gap:12px;flex-wrap:wrap;">
+                        <li><a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a></li>
+                        <li><a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+                        <li><a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a></li>
+                        <li><a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="bottom">&copy; 2026 WanderLux Travel Agency. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <!-- ============================================================ -->
+    <!-- ===== JAVASCRIPT – ROUTING, CAROUSEL, FORMS, NAV ===== -->
+    <!-- ============================================================ -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ===== 1. PAGE ROUTING =====
+            const pages = {
+                home: document.getElementById('page-home'),
+                services: document.getElementById('page-services'),
+                calculator: document.getElementById('page-calculator'),
+                appointment: document.getElementById('page-appointment'),
+                about: document.getElementById('page-about'),
+                contact: document.getElementById('page-contact')
+            };
+
+            const navLinks = document.querySelectorAll('[data-page]');
+            const footerNavLinks = document.querySelectorAll('[data-nav]');
+            const allNavTriggers = [...navLinks, ...footerNavLinks];
+
+            function showPage(pageId) {
+                Object.values(pages).forEach(p => p.classList.remove('active'));
+                if (pages[pageId]) pages[pageId].classList.add('active');
+                document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+                const activeNav = document.querySelector(`.nav-links a[data-page="${pageId}"]`);
+                if (activeNav) activeNav.classList.add('active');
+                const titles = {
+                    home: 'WanderLux | Home',
+                    services: 'WanderLux | Services',
+                    calculator: 'WanderLux | Trip Cost Calculator',
+                    appointment: 'WanderLux | Appointment',
+                    about: 'WanderLux | About Us',
+                    contact: 'WanderLux | Contact'
+                };
+                document.title = titles[pageId] || 'WanderLux';
+                if (window.location.hash !== '#' + pageId) {
+                    history.pushState(null, '', '#' + pageId);
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            allNavTriggers.forEach(el => {
+                el.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page') || this.getAttribute('data-nav');
+                    if (page) showPage(page);
+                    document.getElementById('navLinks').classList.remove('open');
+                    document.getElementById('hamburger').classList.remove('active');
+                    document.getElementById('hamburger').setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            window.addEventListener('hashchange', function() {
+                const hash = window.location.hash.replace('#', '') || 'home';
+                if (pages[hash]) showPage(hash);
+            });
+
+            const initialHash = window.location.hash.replace('#', '');
+            if (initialHash && pages[initialHash]) showPage(initialHash);
+            else showPage('home');
+
+            // ===== 2. NAVBAR =====
+            const navbar = document.getElementById('navbar');
+            const hamburger = document.getElementById('hamburger');
+            const navLinksMenu = document.getElementById('navLinks');
+
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 20) navbar.classList.add('scrolled');
+                else navbar.classList.remove('scrolled');
+            });
+
+            hamburger.addEventListener('click', function() {
+                const isOpen = navLinksMenu.classList.toggle('open');
+                this.classList.toggle('active');
+                this.setAttribute('aria-expanded', isOpen);
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && navLinksMenu.classList.contains('open')) {
+                    navLinksMenu.classList.remove('open');
+                    hamburger.classList.remove('active');
+                    hamburger.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            // ===== 3. CAROUSEL =====
+            const slides = document.querySelectorAll('.carousel-slide');
+            const dots = document.querySelectorAll('#carouselDots button');
+            const pauseBtn = document.getElementById('carouselPauseBtn');
+            const pauseIcon = document.getElementById('pauseIcon');
+            let currentSlide = 0;
+            let carouselInterval;
+            let isPlaying = true;
+
+            function goToSlide(index) {
+                if (index < 0) index = slides.length - 1;
+                if (index >= slides.length) index = 0;
+                currentSlide = index;
+                document.getElementById('carouselSlides').style.transform = 'translateX(' + (-index * 100) + '%)';
+                dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+            }
+
+            function nextSlide() { goToSlide(currentSlide + 1); }
+
+            function startCarousel() {
+                if (carouselInterval) clearInterval(carouselInterval);
+                carouselInterval = setInterval(nextSlide, 4500);
+                isPlaying = true;
+                pauseIcon.className = 'fas fa-pause';
+                pauseBtn.setAttribute('aria-label', 'Pause carousel');
+            }
+
+            function pauseCarousel() {
+                clearInterval(carouselInterval);
+                isPlaying = false;
+                pauseIcon.className = 'fas fa-play';
+                pauseBtn.setAttribute('aria-label', 'Play carousel');
+            }
+
+            pauseBtn.addEventListener('click', function() {
+                if (isPlaying) pauseCarousel();
+                else startCarousel();
+            });
+
+            dots.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    goToSlide(parseInt(this.dataset.index));
+                    if (isPlaying) startCarousel();
+                });
+            });
+
+            const carouselEl = document.querySelector('.hero-carousel');
+            carouselEl.addEventListener('mouseenter', () => { if (isPlaying) pauseCarousel(); });
+            carouselEl.addEventListener('mouseleave', () => { if (!isPlaying) startCarousel(); });
+
+            goToSlide(0);
+            startCarousel();
+
+            // ===== 4. CALCULATOR =====
+            const calcForm = document.getElementById('calcForm');
+            const calcAmount = document.getElementById('calcAmount');
+            const calcNote = document.getElementById('calcNote');
+            const rates = {
+                bali: { daily: 120, accommodation: 80 },
+                paris: { daily: 200, accommodation: 150 },
+                swiss: { daily: 250, accommodation: 180 },
+                maldives: { daily: 350, accommodation: 300 },
+                tokyo: { daily: 180, accommodation: 130 },
+                nyc: { daily: 220, accommodation: 170 }
+            };
+            const styleMultiplier = { budget: 0.75, standard: 1.0, luxury: 1.8 };
+            const destNames = { bali: 'Bali', paris: 'Paris', swiss: 'Swiss Alps', maldives: 'Maldives', tokyo: 'Tokyo',
+                nyc: 'New York' };
+
+            function calculateTrip() {
+                const dest = document.getElementById('calcDestination').value;
+                const travellers = parseInt(document.getElementById('calcTravellers').value) || 1;
+                const days = parseInt(document.getElementById('calcDays').value) || 1;
+                const style = document.getElementById('calcStyle').value;
+                const rate = rates[dest];
+                if (!rate) return;
+                const total = Math.round((rate.daily * travellers * days + rate.accommodation * days) * (styleMultiplier[
+                    style] || 1));
+                calcAmount.textContent = '$' + total.toLocaleString();
+                calcNote.textContent =
+                    `Estimated cost for ${travellers} traveller${travellers > 1 ? 's' : ''} to ${destNames[dest]} for ${days} day${days > 1 ? 's' : ''}: $${total.toLocaleString()} – ${style.charAt(0).toUpperCase() + style.slice(1)} Travel Package.`;
+            }
+            calcForm.addEventListener('submit', e => { e.preventDefault();
+                calculateTrip(); });
+            document.querySelectorAll('#calcDestination, #calcTravellers, #calcDays, #calcStyle').forEach(el => {
+                el.addEventListener('change', calculateTrip);
+                el.addEventListener('input', calculateTrip);
+            });
+            calculateTrip();
+
+            // ===== 5. FORM HELPERS =====
+            function showError(el, show) { if (el) { if (show) el.classList.add('visible');
+                    else el.classList.remove('visible'); } }
+
+            function validateEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
+
+            // Appointment
+            document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                let valid = true;
+                const name = document.getElementById('appName');
+                const email = document.getElementById('appEmail');
+                const date = document.getElementById('appDate');
+                showError(document.getElementById('appNameError'), false);
+                showError(document.getElementById('appEmailError'), false);
+                showError(document.getElementById('appDateError'), false);
+                if (!name.value.trim()) { showError(document.getElementById('appNameError'), true);
+                    valid = false; }
+                if (!validateEmail(email.value.trim())) { showError(document.getElementById('appEmailError'), true);
+                    valid = false; }
+                if (!date.value) { showError(document.getElementById('appDateError'), true);
+                    valid = false; }
+                if (valid) {
+                    document.getElementById('appSuccess').classList.add('visible');
+                    this.reset();
+                    setTimeout(() => document.getElementById('appSuccess').classList.remove('visible'), 6000);
+                }
+            });
+
+            // Contact
+            document.getElementById('contactForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                let valid = true;
+                const cName = document.getElementById('contactName');
+                const cEmail = document.getElementById('contactEmail');
+                const cMsg = document.getElementById('contactMsg');
+                showError(document.getElementById('contactNameError'), false);
+                showError(document.getElementById('contactEmailError'), false);
+                showError(document.getElementById('contactMsgError'), false);
+                if (!cName.value.trim()) { showError(document.getElementById('contactNameError'), true);
+                    valid = false; }
+                if (!validateEmail(cEmail.value.trim())) { showError(document.getElementById('contactEmailError'), true);
+                    valid = false; }
+                if (!cMsg.value.trim()) { showError(document.getElementById('contactMsgError'), true);
+                    valid = false; }
+                if (valid) {
+                    document.getElementById('contactSuccess').classList.add('visible');
+                    this.reset();
+                    setTimeout(() => document.getElementById('contactSuccess').classList.remove('visible'), 6000);
+                }
+            });
+
+        })();
+    </script>
+
+</body>
+</html>
